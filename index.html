@@ -1,0 +1,1991 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioIngenia | Ingeniería y Consultoría Ambiental de Vanguardia</title>
+    <meta name="description"
+        content="Consultora líder en Ingeniería Ambiental. Soluciones técnicas en Estudios de Impacto Ambiental, Gestión de Residuos y Monitoreo de Agua y Aire con cumplimiento ISO.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* CSS DESIGN SYSTEM & VARIABLES */
+        :root {
+            --primary: #0a3d30;
+            /* Forest Green Profundo */
+            --primary-light: #115343;
+            /* Verde Bosque Medio */
+            --primary-dark: #05221b;
+            /* Verde Ultra Oscuro */
+            --accent: #10b981;
+            /* Esmeralda Vibrante */
+            --accent-light: #34d399;
+            /* Esmeralda Claro */
+            --accent-glow: rgba(16, 185, 129, 0.15);
+            --gray-tech-950: #0b0f17;
+            /* Slate 950 */
+            --gray-tech-900: #0f172a;
+            /* Slate 900 */
+            --gray-tech-800: #1e293b;
+            /* Slate 800 */
+            --gray-tech-700: #334155;
+            /* Slate 700 */
+            --gray-tech-500: #64748b;
+            /* Slate 500 */
+            --gray-tech-200: #e2e8f0;
+            /* Slate 200 */
+            --gray-tech-100: #f1f5f9;
+            /* Slate 100 */
+            --gray-tech-50: #f8fafc;
+            /* Slate 50 */
+            --white: #ffffff;
+
+            --font-headings: 'Plus Jakarta Sans', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --shadow-sm: 0 2px 4px rgba(15, 23, 42, 0.04);
+            --shadow-md: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -2px rgba(15, 23, 42, 0.04);
+            --shadow-lg: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 10px 10px -5px rgba(15, 23, 42, 0.04);
+            --shadow-glow: 0 0 25px rgba(16, 185, 129, 0.25);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --border-radius-sm: 8px;
+            --border-radius-md: 16px;
+            --border-radius-lg: 24px;
+        }
+
+        /* RESET & GENERAL STYLES */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--gray-tech-800);
+            background-color: var(--gray-tech-50);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: var(--font-headings);
+            font-weight: 700;
+            color: var(--primary-dark);
+            line-height: 1.25;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* SECTION UTILITIES */
+        .section {
+            padding: 100px 24px;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px auto;
+        }
+
+        .section-badge {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--primary);
+            font-family: var(--font-headings);
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 6px 16px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 16px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+
+        .section-subtitle {
+            color: var(--gray-tech-500);
+            font-size: 1.1rem;
+        }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 28px;
+            font-family: var(--font-headings);
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-radius: var(--border-radius-sm);
+            transition: var(--transition);
+            cursor: pointer;
+            gap: 8px;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+            box-shadow: 0 4px 12px rgba(10, 61, 48, 0.2);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(10, 61, 48, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(10, 61, 48, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+            color: var(--gray-tech-950);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+        }
+
+        .btn-accent:hover {
+            background-color: var(--accent-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        /* HEADER & NAVIGATION */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow-md);
+            padding: 8px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--font-headings);
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .logo svg {
+            width: 36px;
+            height: 36px;
+            fill: none;
+            stroke: var(--accent);
+            stroke-width: 2.5;
+            transition: var(--transition);
+        }
+
+        .logo:hover svg {
+            transform: rotate(45deg);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-link {
+            font-family: var(--font-headings);
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--gray-tech-700);
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        /* Mobile Hamburger */
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            width: 32px;
+            height: 24px;
+            position: relative;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            display: block;
+            position: absolute;
+            height: 3px;
+            width: 100%;
+            background: var(--primary);
+            border-radius: 9px;
+            opacity: 1;
+            left: 0;
+            transform: rotate(0deg);
+            transition: .25s ease-in-out;
+        }
+
+        .hamburger span:nth-child(1) {
+            top: 0px;
+        }
+
+        .hamburger span:nth-child(2) {
+            top: 10px;
+        }
+
+        .hamburger span:nth-child(3) {
+            top: 20px;
+        }
+
+        .hamburger.open span:nth-child(1) {
+            top: 10px;
+            transform: rotate(135deg);
+        }
+
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+            left: -60px;
+        }
+
+        .hamburger.open span:nth-child(3) {
+            top: 10px;
+            transform: rotate(-135deg);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.08) 0%, rgba(248, 250, 252, 0) 60%),
+                linear-gradient(135deg, rgba(241, 245, 249, 1) 0%, rgba(248, 250, 252, 1) 100%);
+            padding-top: 120px;
+            padding-bottom: 80px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-content {
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            line-height: 1.15;
+            color: var(--primary-dark);
+            margin-bottom: 24px;
+            letter-spacing: -1.5px;
+        }
+
+        .hero-title span {
+            color: var(--primary);
+            position: relative;
+        }
+
+        .hero-title span::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background-color: rgba(16, 185, 129, 0.2);
+            z-index: -1;
+            border-radius: 4px;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            color: var(--gray-tech-700);
+            margin-bottom: 40px;
+            max-width: 580px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 48px;
+        }
+
+        /* Trust badges */
+        .hero-trust {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            border-top: 1px solid var(--gray-tech-200);
+            padding-top: 32px;
+        }
+
+        .trust-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .trust-number {
+            font-family: var(--font-headings);
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.1;
+        }
+
+        .trust-label {
+            font-size: 0.85rem;
+            color: var(--gray-tech-500);
+            font-weight: 500;
+        }
+
+        /* Hero Image/Card Container */
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            border: 4px solid var(--white);
+            transform: perspective(1000px) rotateY(-5deg) rotateX(5deg);
+            transition: var(--transition);
+        }
+
+        .hero-image-wrapper:hover {
+            transform: perspective(1000px) rotateY(0deg) rotateX(0deg);
+        }
+
+        .hero-image-wrapper img {
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+        }
+
+        /* Glass Floating Info Card */
+        .floating-info {
+            position: absolute;
+            bottom: 30px;
+            left: -40px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: var(--border-radius-md);
+            padding: 20px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            max-width: 280px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .floating-icon {
+            background-color: var(--primary);
+            color: var(--accent);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .floating-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+        }
+
+        .floating-text h4 {
+            font-size: 0.95rem;
+            color: var(--primary-dark);
+            margin-bottom: 2px;
+        }
+
+        .floating-text p {
+            font-size: 0.8rem;
+            color: var(--gray-tech-500);
+        }
+
+        /* SERVICES SECTION */
+        .services {
+            background-color: var(--white);
+            z-index: 5;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .service-card {
+            background-color: var(--gray-tech-50);
+            border-radius: var(--border-radius-md);
+            padding: 40px 32px;
+            border: 1px solid var(--gray-tech-200);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: var(--primary);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            background-color: var(--white);
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: transparent;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover .service-icon-box {
+            background-color: var(--primary);
+            color: var(--accent);
+            transform: scale(1.05);
+        }
+
+        .service-icon-box {
+            width: 70px;
+            height: 70px;
+            background-color: rgba(10, 61, 48, 0.05);
+            color: var(--primary);
+            border-radius: var(--border-radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 28px;
+            transition: var(--transition);
+        }
+
+        .service-icon-box svg {
+            width: 36px;
+            height: 36px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 16px;
+            color: var(--primary-dark);
+        }
+
+        .service-card p {
+            color: var(--gray-tech-700);
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+            flex-grow: 1;
+        }
+
+        .service-features {
+            margin-bottom: 32px;
+        }
+
+        .service-features li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            color: var(--gray-tech-800);
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .service-features svg {
+            width: 18px;
+            height: 18px;
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .service-link {
+            font-family: var(--font-headings);
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .service-link svg {
+            width: 16px;
+            height: 16px;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-link {
+            color: var(--accent);
+        }
+
+        .service-card:hover .service-link svg {
+            transform: translateX(4px);
+        }
+
+        /* PROJECTS SECTION */
+        .projects {
+            background-color: var(--gray-tech-50);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .project-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--gray-tech-200);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .project-img-box {
+            position: relative;
+            overflow: hidden;
+            height: 280px;
+        }
+
+        .project-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .project-card:hover .project-img-box img {
+            transform: scale(1.05);
+        }
+
+        .project-tag {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-family: var(--font-headings);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .project-info {
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .project-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            color: var(--primary-dark);
+        }
+
+        .project-info p {
+            color: var(--gray-tech-700);
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+            flex-grow: 1;
+        }
+
+        .project-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--gray-tech-200);
+            padding-top: 20px;
+            margin-top: auto;
+        }
+
+        .project-client {
+            font-size: 0.85rem;
+            color: var(--gray-tech-500);
+            font-weight: 600;
+        }
+
+        .project-link {
+            font-family: var(--font-headings);
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .project-link svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .project-card:hover .project-link {
+            color: var(--accent);
+        }
+
+        /* CONTACT SECTION */
+        .contact {
+            background-color: var(--white);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .contact-info-panel {
+            background-color: var(--primary);
+            color: var(--white);
+            border-radius: var(--border-radius-md);
+            padding: 48px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-info-panel::before {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, rgba(255, 255, 255, 0) 70%);
+            pointer-events: none;
+        }
+
+        .contact-info-panel h3 {
+            color: var(--white);
+            font-size: 1.8rem;
+            margin-bottom: 16px;
+        }
+
+        .contact-info-panel p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95rem;
+            margin-bottom: 40px;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            margin-bottom: 48px;
+        }
+
+        .contact-detail-item {
+            display: flex;
+            gap: 20px;
+        }
+
+        .contact-detail-icon {
+            width: 48px;
+            height: 48px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--accent-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .contact-detail-icon svg {
+            width: 22px;
+            height: 22px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+        }
+
+        .contact-detail-text h4 {
+            color: var(--white);
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .contact-detail-text p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* ISO Accreditations representation */
+        .accreditations {
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding-top: 32px;
+        }
+
+        .accreditations-title {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .accreditations-flex {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .accreditation-badge {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius-sm);
+            padding: 8px 16px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent-light);
+            font-family: var(--font-headings);
+        }
+
+        /* Form styling */
+        .contact-form-box {
+            background-color: var(--gray-tech-50);
+            border: 1px solid var(--gray-tech-200);
+            border-radius: var(--border-radius-md);
+            padding: 48px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        .form-label {
+            display: block;
+            font-family: var(--font-headings);
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--gray-tech-800);
+            margin-bottom: 8px;
+        }
+
+        .form-control-wrapper {
+            position: relative;
+        }
+
+        .form-control-wrapper svg {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            color: var(--gray-tech-500);
+            pointer-events: none;
+            transition: var(--transition);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 16px 14px 48px;
+            background-color: var(--white);
+            border: 1px solid var(--gray-tech-200);
+            border-radius: var(--border-radius-sm);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            color: var(--gray-tech-900);
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px var(--accent-glow);
+        }
+
+        .form-control:focus+svg {
+            color: var(--primary);
+        }
+
+        select.form-control {
+            appearance: none;
+            cursor: pointer;
+        }
+
+        .form-select-arrow {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            color: var(--gray-tech-500);
+            pointer-events: none;
+        }
+
+        textarea.form-control {
+            min-height: 140px;
+            resize: vertical;
+            padding-left: 16px;
+            /* textareas do not need icons left aligned, more text room */
+        }
+
+        .form-submit-btn {
+            width: 100%;
+        }
+
+        /* Custom Dynamic Success Modal */
+        .success-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(11, 15, 25, 0.6);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition);
+        }
+
+        .success-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .success-modal {
+            background-color: var(--white);
+            border-radius: var(--border-radius-md);
+            padding: 40px;
+            max-width: 480px;
+            width: 90%;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--gray-tech-200);
+            transform: scale(0.9);
+            transition: var(--transition);
+        }
+
+        .success-overlay.active .success-modal {
+            transform: scale(1);
+        }
+
+        .success-modal-icon {
+            width: 72px;
+            height: 72px;
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px auto;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .success-modal-icon svg {
+            width: 36px;
+            height: 36px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 3;
+        }
+
+        .success-modal h3 {
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+            color: var(--primary-dark);
+        }
+
+        .success-modal p {
+            color: var(--gray-tech-700);
+            font-size: 0.95rem;
+            margin-bottom: 32px;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--gray-tech-950);
+            color: var(--white);
+            padding: 80px 24px 30px 24px;
+            border-top: 4px solid var(--primary);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr 0.8fr 1.2fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-about h4 {
+            color: var(--white);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-about svg {
+            width: 28px;
+            height: 28px;
+            fill: none;
+            stroke: var(--accent);
+            stroke-width: 2.5;
+        }
+
+        .footer-about p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            margin-bottom: 24px;
+            max-width: 280px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-link {
+            width: 38px;
+            height: 38px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: var(--border-radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .social-link svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        .social-link:hover {
+            background-color: var(--primary);
+            color: var(--accent-light);
+            border-color: var(--primary);
+        }
+
+        .footer-nav h4 {
+            color: var(--white);
+            font-size: 1.1rem;
+            margin-bottom: 24px;
+            font-family: var(--font-headings);
+        }
+
+        .footer-nav-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-nav-links a {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        .footer-nav-links a:hover {
+            color: var(--accent-light);
+            padding-left: 4px;
+        }
+
+        .footer-newsletter h4 {
+            color: var(--white);
+            font-size: 1.1rem;
+            margin-bottom: 24px;
+        }
+
+        .footer-newsletter p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 8px;
+        }
+
+        .newsletter-form .form-control {
+            padding: 12px 16px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--white);
+        }
+
+        .newsletter-form .form-control:focus {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .newsletter-btn {
+            background-color: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 0 16px;
+            border-radius: var(--border-radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .newsletter-btn:hover {
+            background-color: var(--primary-light);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-bottom-links a {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--accent-light);
+        }
+
+        /* RESPONSIVE DESIGN (MEDIA QUERIES) */
+        @media (max-width: 1024px) {
+            .hero-grid {
+                gap: 40px;
+            }
+
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .services-grid {
+                gap: 20px;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-description {
+                margin: 0 auto 40px auto;
+            }
+
+            .hero-btns {
+                justify-content: center;
+            }
+
+            .hero-trust {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                margin-top: 40px;
+            }
+
+            .floating-info {
+                left: 20px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+                max-width: 600px;
+                margin: 0 auto;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section {
+                padding: 60px 16px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 300px;
+                height: 100vh;
+                background-color: var(--white);
+                box-shadow: -10px 0 30px rgba(15, 23, 42, 0.15);
+                flex-direction: column;
+                justify-content: center;
+                gap: 40px;
+                padding: 40px;
+                transition: var(--transition);
+                z-index: 1000;
+            }
+
+            .nav-menu.open {
+                right: 0;
+            }
+
+            .nav-actions {
+                display: none;
+                /* Hide top right action on small screens, can be placed in menu if needed */
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-trust {
+                flex-wrap: wrap;
+                gap: 24px;
+            }
+
+            .hero-image-wrapper img {
+                height: 320px;
+            }
+
+            .contact-info-panel {
+                padding: 32px 24px;
+            }
+
+            .contact-form-box {
+                padding: 32px 24px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SUCCESS MODAL (DYNAMIC INTERACTION) -->
+    <div class="success-overlay" id="successOverlay">
+        <div class="success-modal">
+            <div class="success-modal-icon">
+                <svg viewBox="0 0 24 24">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+            </div>
+            <h3>¡Solicitud Recibida!</h3>
+            <p>Hemos recibido sus requerimientos técnicos de cotización. Un ingeniero ambiental especialista se pondrá
+                en contacto con usted en un plazo no mayor a 24 horas.</p>
+            <button class="btn btn-primary" onclick="closeSuccessModal()">Entendido</button>
+        </div>
+    </div>
+
+    <!-- HEADER / NAVIGATION -->
+    <header id="header">
+        <div class="nav-container">
+            <a href="#inicio" class="logo">
+                <svg viewBox="0 0 24 24">
+                    <!-- Leaf fused with technical gears concept -->
+                    <path
+                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15.5c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5.67-1.5 1.5-1.5 1.5.67 1.5 1.5zm-1.5-4c-.55 0-1-.45-1-1V8c0-.55.45-1 1-1s1 .45 1 1v4.5c0 .55-.45 1-1 1z"
+                        style="display:none;"></path>
+                    <path d="M12 3v18M3 12h18" stroke-dasharray="2,2"></path>
+                    <path d="M12 2c5.523 0 10 4.477 10 10a10 10 0 0 1-10 10C6.477 22 2 17.523 2 12A10 10 0 0 1 12 2z"
+                        stroke="#0a3d30" stroke-width="1.5"></path>
+                    <path d="M12 6c-3.3 0-6 2.7-6 6 0 4.5 6 9 6 9s6-4.5 6-9c0-3.3-2.7-6-6-6z"
+                        fill="rgba(16, 185, 129, 0.25)"></path>
+                    <path d="M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" stroke="#10b981"></path>
+                </svg>
+                <span>BioIngenia</span>
+            </a>
+
+            <nav class="nav-menu" id="navMenu">
+                <a href="#inicio" class="nav-link" onclick="toggleMenu()">Inicio</a>
+                <a href="#servicios" class="nav-link" onclick="toggleMenu()">Servicios</a>
+                <a href="#proyectos" class="nav-link" onclick="toggleMenu()">Proyectos</a>
+                <a href="#contacto" class="nav-link" onclick="toggleMenu()">Contacto</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="#contacto" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.85rem;">Cotizar
+                    Proyecto</a>
+            </div>
+
+            <button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HERO / PORTADA -->
+        <section class="hero" id="inicio">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <span class="section-badge">Consultoría e Ingeniería Ambiental</span>
+                    <h1 class="hero-title">Soluciones sostenibles para la <span>industria del mañana</span></h1>
+                    <p class="hero-description">
+                        Transformamos la gestión ecológica empresarial. Diseñamos e implementamos ingeniería de alta
+                        precisión para asegurar el estricto cumplimiento normativo, reduciendo riesgos e impulsando el
+                        desarrollo sostenible.
+                    </p>
+                    <div class="hero-btns">
+                        <a href="#contacto" class="btn btn-primary">
+                            Iniciar Cotización
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                        <a href="#servicios" class="btn btn-secondary">Explorar Servicios</a>
+                    </div>
+                    <div class="hero-trust">
+                        <div class="trust-item">
+                            <span class="trust-number">15+</span>
+                            <span class="trust-label">Años de Trayectoria</span>
+                        </div>
+                        <div class="trust-item">
+                            <span class="trust-number">320+</span>
+                            <span class="trust-label">Proyectos Exitosos</span>
+                        </div>
+                        <div class="trust-item">
+                            <span class="trust-number">100%</span>
+                            <span class="trust-label">Conformidad ISO</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="hero-image-wrapper">
+                        <!-- Premium image generated in workspace -->
+                        <img src="https://i.postimg.cc/7PGDsKFN/hero.jpg"
+                            alt="Ingeniería Ambiental y Sostenibilidad Industrial">
+                    </div>
+
+                    <!-- Floating telemetry card representation -->
+                    <div class="floating-info">
+                        <div class="floating-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z">
+                                </path>
+                                <path d="M12 6v6l4 2"></path>
+                            </svg>
+                        </div>
+                        <div class="floating-text">
+                            <h4>Monitoreo Activo 24/7</h4>
+                            <p>Sistemas integrados de aire & agua en tiempo real.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES / NUESTROS SERVICIOS -->
+        <section class="section services" id="servicios">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">Servicios Técnicos Especializados</span>
+                    <h2 class="section-title">Ingeniería que Protege el Entorno</h2>
+                    <p class="section-subtitle">Ofrecemos soluciones robustas respaldadas por un equipo
+                        multidisciplinario de científicos e ingenieros, adaptadas al marco legislativo ambiental
+                        vigente.</p>
+                </div>
+
+                <div class="services-grid">
+
+                    <!-- CARD 1: Estudios de Impacto Ambiental -->
+                    <div class="service-card">
+                        <div class="service-icon-box">
+                            <!-- Document / Assessment Icon -->
+                            <svg viewBox="0 0 24 24">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                                <polyline points="10 9 9 9 8 9"></polyline>
+                            </svg>
+                        </div>
+                        <h3>Estudios de Impacto Ambiental</h3>
+                        <p>Evaluamos y determinamos la viabilidad ambiental de sus proyectos industriales y de
+                            infraestructura ante los organismos reguladores.</p>
+                        <ul class="service-features">
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                Declaración de Impacto Ambiental (DIA)
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                Estudio de Impacto Detallado (EsIA-d)
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                Planes de Manejo Ambiental (PMA)
+                            </li>
+                        </ul>
+                        <a href="#contacto" class="service-link" onclick="setServiceDropdown('estudios')">
+                            Cotizar Servicio
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <!-- CARD 2: Gestión de Residuos -->
+                    <div class="service-card">
+                        <div class="service-icon-box">
+                            <!-- Circular / Recycle Icon -->
+                            <svg viewBox="0 0 24 24">
+                                <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+                            </svg>
+                        </div>
+                        <h3>Gestión de Residuos</h3>
+                        <p>Diseño e implementación de sistemas de manejo integral para residuos sólidos, líquidos y
+                            peligrosos, priorizando la economía circular.</p>
+                        <ul class="service-features">
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                Clasificación y Caracterización
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                Planes de Minimización y Reciclaje
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                Cumplimiento de Normativa de Peligrosos
+                            </li>
+                        </ul>
+                        <a href="#contacto" class="service-link" onclick="setServiceDropdown('residuos')">
+                            Cotizar Servicio
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <!-- CARD 3: Monitoreo de Agua y Aire -->
+                    <div class="service-card">
+                        <div class="service-icon-box">
+                            <!-- Droplet / Air waves Icon -->
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 22a7 7 0 0 0 7-7c0-4.3-7-11-7-11S5 10.7 5 15a7 7 0 0 0 7 7z"></path>
+                            </svg>
+                        </div>
+                        <h3>Monitoreo de Agua / Aire</h3>
+                        <p>Análisis de parámetros biológicos, químicos y físicos en fuentes hídricas, efluentes
+                            industriales y emisiones de material particulado y gases.</p>
+                        <ul class="service-features">
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                Muestreo de Calidad de Agua e ISCOs
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                Monitoreo Isocinético de Chimeneas
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                Mapas de Ruido Ambiental y Vibraciones
+                            </li>
+                        </ul>
+                        <a href="#contacto" class="service-link" onclick="setServiceDropdown('monitoreo')">
+                            Cotizar Servicio
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS / PROYECTOS -->
+        <section class="section projects" id="proyectos">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">Casos de Éxito</span>
+                    <h2 class="section-title">Nuestros Proyectos Recientes</h2>
+                    <p class="section-subtitle">Respaldamos las operaciones de las industrias clave con soluciones
+                        robustas, viables y tecnológicamente sustentables.</p>
+                </div>
+
+                <div class="projects-grid">
+
+                    <!-- Proyecto 1: Monitoreo Cuenca -->
+                    <div class="project-card">
+                        <div class="project-img-box">
+                            <span class="project-tag">Monitoreo de Agua</span>
+                            <img src="https://i.postimg.cc/2SX2KxRQ/monitoring.jpg" alt="Monitoreo de Cuenca Bio-Bio">
+                        </div>
+                        <div class="project-info">
+                            <h3>Monitoreo en Cuenca Bio-Bío</h3>
+                            <p>Instalación de estaciones telemétricas automáticas de monitoreo de agua en tiempo real
+                                para evaluar el impacto de descargas termoeléctricas e industriales.</p>
+                            <div class="project-meta">
+                                <span class="project-client">Cliente: Energía del Sur S.A.</span>
+                                <a href="#contacto" class="project-link">
+                                    Consultar
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12 5 19 12 12 19"></polyline>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Proyecto 2: EIA Parque Eólico -->
+                    <div class="project-card">
+                        <div class="project-img-box">
+                            <span class="project-tag">Impacto Ambiental</span>
+                            <!-- Uses the hero background image for another beautiful visual representation of green energy -->
+                            <img src="https://i.postimg.cc/7PGDsKFN/hero.jpg"
+                                alt="Estudio de Impacto Ambiental Parque Eólico Aurora">
+                        </div>
+                        <div class="project-info">
+                            <h3>EIA Parque Eólico Aurora</h3>
+                            <p>Elaboración y aprobación exitosa del Estudio de Impacto Ambiental detallado para la
+                                instalación de 45 aerogeneradores en zona de alta biodiversidad aviar.</p>
+                            <div class="project-meta">
+                                <span class="project-client">Cliente: Aurora Wind-Gen</span>
+                                <a href="#contacto" class="project-link">
+                                    Consultar
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12 5 19 12 12 19"></polyline>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT / CONTACTO & COTIZACIÓN -->
+        <section class="section contact" id="contacto">
+            <div class="container contact-grid">
+
+                <!-- Left info column -->
+                <div class="contact-info-panel">
+                    <h3>Hablemos de su Próximo Proyecto</h3>
+                    <p>Póngase en contacto con nuestro departamento de ingeniería técnica. Diseñamos cotizaciones
+                        integrales y planes de monitoreo a la medida de sus operaciones.</p>
+
+                    <div class="contact-details">
+                        <div class="contact-detail-item">
+                            <div class="contact-detail-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div class="contact-detail-text">
+                                <h4>Línea de Atención Técnica</h4>
+                                <p>+56 2 2784 9000</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-detail-item">
+                            <div class="contact-detail-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                                    </path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                            </div>
+                            <div class="contact-detail-text">
+                                <h4>Contacto Técnico Corporativo</h4>
+                                <p>ingenieria@bioingenia.cl</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-detail-item">
+                            <div class="contact-detail-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                            </div>
+                            <div class="contact-detail-text">
+                                <h4>Oficina Central de Ingeniería</h4>
+                                <p>Av. Andrés Bello 2711, Piso 18, Las Condes, Santiago</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accreditations">
+                        <div class="accreditations-title">Nuestras Certificaciones</div>
+                        <div class="accreditations-flex">
+                            <span class="accreditation-badge">ISO 9001</span>
+                            <span class="accreditation-badge">ISO 14001</span>
+                            <span class="accreditation-badge">ISO 17025</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right form column -->
+                <div class="contact-form-box">
+                    <h3 style="margin-bottom: 8px; font-size: 1.8rem;">Solicitud de Cotización Técnica</h3>
+                    <p style="color: var(--gray-tech-500); margin-bottom: 32px; font-size: 0.95rem;">Complete el
+                        formulario a continuación para requerir estudios de impacto, gestión de residuos o programas de
+                        monitoreo ambiental.</p>
+
+                    <form id="quoteForm" onsubmit="handleFormSubmit(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="nombre">Nombre Completo</label>
+                                <div class="form-control-wrapper">
+                                    <input type="text" id="nombre" class="form-control" placeholder="Juan Pérez"
+                                        required>
+                                    <!-- User Icon -->
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="12" cy="7" r="4"></circle>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="empresa">Empresa / Organización</label>
+                                <div class="form-control-wrapper">
+                                    <input type="text" id="empresa" class="form-control" placeholder="Empresa S.A."
+                                        required>
+                                    <!-- Company Icon -->
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="email">Correo Corporativo</label>
+                                <div class="form-control-wrapper">
+                                    <input type="email" id="email" class="form-control" placeholder="jperez@empresa.com"
+                                        required>
+                                    <!-- Email Icon -->
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path
+                                            d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                                        </path>
+                                        <polyline points="22,6 12,13 2,6"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="servicio">Servicio Requerido</label>
+                                <div class="form-control-wrapper">
+                                    <select id="servicio" class="form-control" required>
+                                        <option value="" disabled selected>Seleccione un servicio...</option>
+                                        <option value="estudios">Estudios de Impacto Ambiental (EsIA, DIA, PMA)</option>
+                                        <option value="residuos">Gestión Integral de Residuos e Industrias</option>
+                                        <option value="monitoreo">Monitoreo Ambiental (Agua, Aire, Ruido)</option>
+                                        <option value="integral">Asesoría Ambiental Integral ISO</option>
+                                    </select>
+                                    <!-- Briefcase Icon -->
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                                    </svg>
+                                    <!-- Chevron Down custom indicator -->
+                                    <svg class="form-select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <polyline points="6 9 12 15 18 9"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label class="form-label" for="mensaje">Requerimientos Técnicos del Proyecto</label>
+                            <textarea id="mensaje" class="form-control"
+                                placeholder="Describa el alcance técnico del proyecto, ubicación geográfica preliminar y cronograma estimado para su evaluación..."
+                                required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-accent form-submit-btn">
+                            Enviar Solicitud de Cotización
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-grid">
+
+            <div class="footer-about">
+                <h4>
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M12 2c5.523 0 10 4.477 10 10a10 10 0 0 1-10 10C6.477 22 2 17.523 2 12A10 10 0 0 1 12 2z"
+                            stroke="#0a3d30" stroke-width="1.5"></path>
+                        <path d="M12 6c-3.3 0-6 2.7-6 6 0 4.5 6 9 6 9s6-4.5 6-9c0-3.3-2.7-6-6-6z"
+                            fill="rgba(16, 185, 129, 0.25)"></path>
+                        <path d="M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" stroke="#10b981"></path>
+                    </svg>
+                    <span>BioIngenia</span>
+                </h4>
+                <p>Ingeniería y asesoría técnica de alta precisión ambiental para un crecimiento sustentable en
+                    industrias reguladas.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                        </svg>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Twitter">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-nav">
+                <h4>Servicios</h4>
+                <ul class="footer-nav-links">
+                    <li><a href="#servicios" onclick="setServiceDropdown('estudios')">Impacto Ambiental</a></li>
+                    <li><a href="#servicios" onclick="setServiceDropdown('residuos')">Gestión de Residuos</a></li>
+                    <li><a href="#servicios" onclick="setServiceDropdown('monitoreo')">Monitoreo de Aguas y Aire</a>
+                    </li>
+                    <li><a href="#contacto">Estudios de Ruido</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-nav">
+                <h4>Navegación</h4>
+                <ul class="footer-nav-links">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#proyectos">Proyectos</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-newsletter">
+                <h4>Boletín Técnico</h4>
+                <p>Suscríbase a nuestras actualizaciones sobre normativas y tecnologías ambientales industriales.</p>
+                <form class="newsletter-form"
+                    onsubmit="event.preventDefault(); alert('¡Gracias por suscribirse a nuestro boletín técnico!');">
+                    <input type="email" class="form-control" placeholder="correo@empresa.com" required
+                        aria-label="Boletín electrónico">
+                    <button type="submit" class="newsletter-btn" aria-label="Suscribirse">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+
+        </div>
+
+        <div class="container footer-bottom">
+            <p class="copyright">&copy; 2026 BioIngenia Consultores y Asociados Ltda. Todos los derechos reservados.</p>
+            <div class="footer-bottom-links">
+                <a href="#">Políticas de Privacidad</a>
+                <a href="#">Términos de Servicio Técnico</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTION SCRIPTS -->
+    <script>
+        // Hamburger Menu Toggle
+        function toggleMenu() {
+            const menu = document.getElementById('navMenu');
+            const hamburger = document.getElementById('hamburger');
+            if (window.innerWidth <= 768) {
+                menu.classList.toggle('open');
+                hamburger.classList.toggle('open');
+            }
+        }
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Form Service Select helper
+        function setServiceDropdown(value) {
+            const select = document.getElementById('servicio');
+            if (select) {
+                select.value = value;
+            }
+        }
+
+        // Form submission modal interaction
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            // Show custom modal
+            const overlay = document.getElementById('successOverlay');
+            overlay.classList.add('active');
+
+            // Clear form
+            document.getElementById('quoteForm').reset();
+        }
+
+        function closeSuccessModal() {
+            const overlay = document.getElementById('successOverlay');
+            overlay.classList.remove('active');
+        }
+    </script>
+</body>
+
+</html>
